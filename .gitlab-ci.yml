@@ -1,0 +1,19 @@
+stages:
+    - test
+    - build
+
+test-app:
+  stage: test
+  image: python:3.11
+  script:
+        - python3 -m py_compile app.py
+        - echo "Test Passed!"
+
+build-docker:
+  stage: build
+  image: docker:latest
+  services:
+        - docker:dind
+  script:
+        - docker build -t shopkart-app .
+        - echo "Build Passed!"
