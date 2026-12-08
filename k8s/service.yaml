@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-12-08T06:54:25Z"
+  labels:
+    app: shopkart
+  name: shopkart-service
+  namespace: default
+  resourceVersion: "14689"
+  uid: 1dfabb9b-8728-49d3-a37b-37d6d6c460b3
+spec:
+  clusterIP: 10.110.249.104
+  clusterIPs:
+  - 10.110.249.104
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30997
+    port: 5000
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    app: shopkart
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
