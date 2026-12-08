@@ -1,0 +1,19 @@
+---
+- name: Setup ShopKart Server
+  hosts: local
+  tasks:
+    - name: Check Python version
+      command: python3 --version
+      register: py_ver
+
+    - name: Show Python version
+      debug:
+        msg: "Python is {{ py_ver.stdout }}"
+
+    - name: Ensure ShopKart container is running
+      command: docker ps --filter name=shopkart-app --format "{{ '{{' }} .Names {{ '}}' }}"
+      register: container_status
+
+    - name: Show container status
+      debug:
+        msg: "Container running: {{ container_status.stdout }}"
